@@ -80,7 +80,7 @@ main{padding:10px 12px 60px;max-width:760px;margin:0 auto}
 .flat>.n1>.kids,.flat>.n2>.kids,.flat>.n3>.kids{margin-left:0;border-left:0}
 .flat>.n1>.row .nm b,.flat>.n2>.row .nm b,.flat>.n3>.row .nm b{font-size:16.5px}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
-@media(max-width:899px){header.compact .top,header.compact .hlrow{display:none}header{box-shadow:0 2px 8px rgba(0,0,0,.15)}}
+@media(max-width:899px){header{box-shadow:0 2px 8px rgba(0,0,0,.15)}}
 #chips{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding-bottom:8px;overflow:visible}
 #chips .chip{text-align:center;padding:9px 8px}
 #lvl{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;padding-bottom:4px;overflow:visible}
@@ -273,8 +273,6 @@ function applyHl(){const a=1-hlT/100;const r=document.documentElement.style;r.se
 $('#hlr').oninput=e=>{hlT=+e.target.value;try{localStorage.setItem('hlT',hlT)}catch(x){}applyHl()};
 $('#hlt').checked=hlOn;$('#hlt').onchange=e=>{hlOn=e.target.checked;try{localStorage.setItem('hlOn',hlOn?'1':'0')}catch(x){}applyHl();render()};
 $('#q').addEventListener('input',()=>{navTarget=null;render()});$('#coll').onclick=render;
-/* mobile: header stays frozen; shrinks a bit while scrolling */
-{const hd=document.querySelector('header');addEventListener('scroll',()=>{const y=window.scrollY;if(y>140)hd.classList.add('compact');else if(y<20)hd.classList.remove('compact')},{passive:true})}
 $('#exp').onclick=()=>{[...$('#main').children].filter(c=>/^n\d/.test(c.className)).forEach(openAll)};
 applyHl();
 /* light / dark toggle (remembers choice; default = phone setting) */
