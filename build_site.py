@@ -20,7 +20,9 @@ import nifty_map as nm
 
 IST = timezone(timedelta(hours=5, minutes=30))
 CHUNK = 50          # symbols per Yahoo request batch
-PAUSE = 2           # seconds between batches
+PAUSE = 1           # seconds between batches
+THREADS = True      # yfinance picks: 1 thread per CPU core in 1.9.0; use a number (e.g. 8) to force more
+FEW = 0.05          # this share or less missing = one quick retry, no long waits
 MIN_OK = 0.80       # below this share of stocks, fail and keep yesterday's page online
 CHART_LIB = "https://unpkg.com/lightweight-charts@5.2.0/dist/lightweight-charts.standalone.production.js"
 
@@ -33,13 +35,17 @@ def download(symbols, period, interval):
         if not todo:
             break
         if attempt:
-            print(f"  retry {attempt}: {len(todo)} symbols, waiting {60 * attempt}s")
-            time.sleep(60 * attempt)
+            few = len(todo) <= FEW * len(symbols)
+            if few and attempt > 1:
+                break       # still missing after a retry: probably not on Yahoo
+            wait = 5 if few else 60 * attempt
+            print(f"  retry {attempt}: {len(todo)} symbols, waiting {wait}s")
+            time.sleep(wait)
         for i in range(0, len(todo), CHUNK):
             part = todo[i:i + CHUNK]
             try:
                 df = yf.download([s + ".NS" for s in part], period=period, interval=interval,
-                                 group_by="ticker", auto_adjust=False, threads=4, progress=False)
+                                 group_by="ticker", auto_adjust=False, threads=THREADS, progress=False)
             except Exception as e:
                 print(f"  batch failed: {e}")
                 df = None
