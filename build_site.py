@@ -121,7 +121,7 @@ EXTRA_CSS = r'''
 .sp2 polyline{fill:none;stroke:var(--t,var(--mute));stroke-width:1.5;vector-effect:non-scaling-stroke}
 .sp2 small i{font-style:normal;color:var(--t,var(--mute))}
 .stock,.card:not([class*=lv]) .t b{cursor:pointer}
-@media(max-width:599px){.sp2{gap:4px;margin:0 5px}.sp2 div{width:50px}.sb{display:none}.card{gap:6px}}
+@media(max-width:599px){.sp2{gap:4px;margin:0 5px}.sp2 div{width:50px}.stock{position:relative}.sb{position:absolute;left:12px;top:calc(50% + 12px);width:56px;height:3px;margin:0}.stock .w{min-width:46px}.card{gap:6px}}
 dialog{width:min(1100px,96vw);max-height:94vh;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 .dh{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -138,6 +138,15 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 body.stk .row2{display:none}
 main.stocks{display:block}
 .cards .card{margin-bottom:8px}
+/* Bars unticked: hide the tiny bars on level rows and stock rows */
+body.nobar .bar,body.nobar .sb{display:none}
+/* theme-coloured tick boxes (no white box) */
+.tgl input{appearance:none;-webkit-appearance:none;display:grid;place-content:center;flex:none;border:1.5px solid var(--mute);border-radius:5px;background:transparent;cursor:pointer}
+.tgl input:checked{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 22%,transparent)}
+.tgl input:checked::after{content:"";width:4px;height:8px;margin-top:-2px;border:solid var(--c0);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tgl input:focus{outline:none}.tgl input:focus-visible{outline:2px solid var(--c0);outline-offset:2px}
+/* mobile: shorter sort buttons */
+@media(max-width:899px){.sortbar button{padding-top:4px;padding-bottom:4px}}
 @media(max-width:899px){body.stk header{position:static}}
 @media(min-width:900px){.sortbar{padding:10px 0 14px}.sortbar b{margin-right:12px}.sortbar button{flex:none;min-width:110px}
  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:16px;align-items:start}.cards .card{margin:0}}
@@ -181,6 +190,15 @@ function decorate(){
     b.onclick=e=>{e.stopPropagation();openChart(sym)};
   });
 }
+/* Bars on/off: tiny weight bar on level rows and beside each stock (remembers choice) */
+let barsOn=true;try{barsOn=localStorage.getItem('bars')!=='0'}catch(e){}
+const bart=document.createElement('label');bart.className='tgl bart';bart.innerHTML='<input type="checkbox"> Bars';
+bart.firstChild.checked=barsOn;document.body.classList.toggle('nobar',!barsOn);
+bart.firstChild.onchange=e=>{
+  barsOn=e.target.checked;document.body.classList.toggle('nobar',!barsOn);
+  try{localStorage.setItem('bars',barsOn?'1':'0')}catch(x){}
+};
+$('.hlrow').append(bart);
 /* Stock view: sort by weight, 1Y return or 1D return */
 const SORTS=[['yc','1Y'],['dc','1D'],['w','Weight']];
 let sortKey='w',sortDown=true;
