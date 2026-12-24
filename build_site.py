@@ -128,6 +128,19 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 .dh b{font-size:18px}
 .dc h3{font-size:13px;color:var(--mute);margin:12px 0 4px}
 .ch{height:min(36vh,340px);min-height:220px}
+/* Stock view: count, Weight, 1Y, 1D in one row */
+.sortbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;display:flex;align-items:center;gap:6px;background:var(--bg);padding:8px 0}
+.sortbar b{color:var(--c4);font-size:13.5px;white-space:nowrap;margin-right:2px}
+.sortbar button{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:9px 4px;border-radius:10px;white-space:nowrap;cursor:pointer}
+.sortbar button[aria-pressed=true]{border-color:var(--c4);background:color-mix(in srgb,var(--c4) 22%,transparent)}
+.sortbar span{margin-left:5px;color:var(--mute)}
+.sortbar button[aria-pressed=true] span{color:var(--c4)}
+body.stk .row2{display:none}
+main.stocks{display:block}
+.cards .card{margin-bottom:8px}
+@media(max-width:899px){body.stk header{position:static}}
+@media(min-width:900px){.sortbar{padding:10px 0 14px}.sortbar b{margin-right:12px}.sortbar button{flex:none;min-width:110px}
+ .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:16px;align-items:start}.cards .card{margin:0}}
 '''
 
 EXTRA_HTML = r'''
@@ -168,6 +181,46 @@ function decorate(){
     b.onclick=e=>{e.stopPropagation();openChart(sym)};
   });
 }
+/* Stock view: sort by weight, 1Y return or 1D return */
+const SORTS=[['yc','1Y'],['dc','1D'],['w','Weight']];
+let sortKey='w',sortDown=true;
+try{const [k,d]=(localStorage.getItem('sort')||'').split(':');if(SORTS.some(x=>x[0]===k)){sortKey=k;sortDown=d!=='up'}}catch(e){}
+renderTop=function(){
+  const m=$('#main');m.innerHTML='';m.className='stocks';
+  const val=s=>sortKey==='w'?s.w:(SPARK[s.n]||{})[sortKey];
+  const list=flat.slice().sort((a,b)=>{
+    const x=val(a),y=val(b);
+    if(x==null||y==null)return (x==null)-(y==null)||b.w-a.w;   // no price data: always last
+    return (sortDown?y-x:x-y)||b.w-a.w;
+  });
+  const bar=document.createElement('div');bar.className='sortbar';
+  SORTS.forEach(([k,label])=>{
+    const on=k===sortKey,b=document.createElement('button');
+    b.setAttribute('aria-pressed',on);
+    b.setAttribute('aria-label','Sort by '+label+(k==='w'?'':' return')+(on?(sortDown?', high to low':', low to high'):''));
+    b.innerHTML=`${label}<span>${on?(sortDown?'↓':'↑'):'↕'}</span>`;
+    b.onclick=()=>{
+      sortDown=k===sortKey?!sortDown:true;sortKey=k;
+      try{localStorage.setItem('sort',k+':'+(sortDown?'down':'up'))}catch(e){}
+      renderTop();
+      if(m.getBoundingClientRect().top<0)m.scrollIntoView();
+    };
+    bar.append(b);
+  });
+  const total=document.createElement('b');total.textContent=list.length+' stocks';bar.prepend(total);
+  const c=document.createElement('div');c.className='count';
+  c.textContent='Sorted by '+SORTS.find(x=>x[0]===sortKey)[1].replace('Weight','weight')+(sortKey==='w'?'':' return')+', '+(sortDown?'high to low':'low to high')+' · tap one to find it in its sector';
+  const g=document.createElement('div');g.className='cards';
+  list.forEach((s,i)=>g.append(stockCard(s,i,true)));
+  m.append(bar,c,g);
+};
+const baseRender=render;
+render=function(){
+  baseRender();
+  document.body.classList.toggle('stk',lvl===4&&!$('#q').value.trim());
+};
+$('#coll').onclick=()=>render();
+
 new MutationObserver(decorate).observe(document.querySelector('#main'),{childList:true,subtree:true});
 
 const OHLC={};let charts=[],wanted=null;
