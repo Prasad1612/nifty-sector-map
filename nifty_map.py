@@ -316,6 +316,7 @@ main{padding:10px 12px 60px;max-width:760px;margin:0 auto}
 .card .t b{font-weight:700;color:var(--c4)}
 .card .p{color:var(--mute);font-size:12px;overflow-wrap:anywhere}
 .card .w{font-size:16px}
+.card{position:relative}.card .bar{--lc:var(--c4)}
 .empty{color:var(--mute);text-align:center;padding:40px 10px}
 .count{color:var(--mute);font-size:12.5px;margin:2px 4px 10px}
 .card{cursor:pointer}
@@ -474,7 +475,8 @@ function hl(el,text,q){
     el.append(text.slice(i,j));const m=document.createElement('mark');m.textContent=text.slice(j,j+q.length);el.append(m);i=j+q.length}}
 function stockCard(s,i,rank,q){
   const d=document.createElement('div');d.className='card';
-  d.innerHTML='<span class="rk"></span><span class="t"><b></b><div class="p"></div></span><span class="w"></span>';
+  d.innerHTML='<span class="rk"></span><span class="t"><b></b><div class="p"></div></span><span class="w"></span><span class="bar"><i></i></span>';
+  d.querySelector('.bar i').style.width=Math.max(1,s.w/flat[0].w*100)+'%';
   d.querySelector('.rk').textContent=rank?i+1:'';hl(d.querySelector('b'),s.n,q);
   hl(d.querySelector('.p'),s.p.join(' › '),q);d.querySelector('.w').textContent=fmt(s.w);
   d.onclick=()=>go(s.p,s.n,false);return d}
