@@ -258,6 +258,8 @@ TEMPLATE = r'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nifty Sector Map</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23101412%27/%3E%3Crect%20x%3D%2712%27%20y%3D%2712%27%20width%3D%2722%27%20height%3D%2740%27%20rx%3D%274%27%20fill%3D%27%238c9bff%27/%3E%3Crect%20x%3D%2738%27%20y%3D%2712%27%20width%3D%2714%27%20height%3D%2718%27%20rx%3D%274%27%20fill%3D%27%233fd0b8%27/%3E%3Crect%20x%3D%2738%27%20y%3D%2734%27%20width%3D%2714%27%20height%3D%2718%27%20rx%3D%274%27%20fill%3D%27%23ffb938%27/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAAAYFBMVEX/wzv/uTj7tjeVo/qSof+Mm/+Mm/5C2sE/0Lg+y7SLmv2Pl+h0htNoWkUxN04hWU8hJiUTFxQSFhQRFhUQFhQRFRMRFBIQFBMQFBIQFBEPFBILDwoJDQYLDAkLCQUBCQ+2avo9AAADjUlEQVR42u3c6ZaiMBAFYFCURZaEkJaYAO//lhOccdoFJWDMpOfc+785n9UFdlN1ErQ/MAHQQAMNNNBAAw000EADDTTQQAMNNNBAAw000OvQR14z0/CXV2omfqLhH0CzWkhlHMmfuscLdRMRDbOM5lwpSkrjENmLSUPTdD0j1WMI7fqW2UQzKcs8zyLjHPKSKM4nLtRVVZrEj0nStDp2zB66ViTXkl1mnJ12l0rcq+uepNo3nThOq55zS+halYdIS/Y74+y1e5vTO3XdVaku6RN0oj9PJS2hmSp1kXdLk2XbXNyoWV+9IP+udtUzG2guyWG/3Dyyt7mqr/uZvBafi22iNkCrPFpl1uqoVN+EpkvjWXWSUsHfRo/NsdKs0fl3j7KuipPESqmD+btwdaHH+5FIdtXR84VO4pS/3R5c0MN6tO6PS924YAbkMWT2aR3Mfq2QJY+6x/643Ir6QkZkk/4IPtjSN01t1tKeoBXQQAMNNNBAAw000EADDTTQQAMNNNBAAw3059E/6FXvBc0FNXupHpedN+jznMio1POTIndos5mLlUGRPXTbHo1KTST3CG3y/LAz/LRZ6fkGSePUZDjuEt1y+XI4niaxybzWNZr3VXpe7ZiIftgllRRN6xl67BA6vaMSj9sexGzdwzW6rUXPp7aBqqqkvbS0DmQb3XLWdv1UOsGa1lP0+N1Yr1iL+9fojy8TAg000P8n+ovXdCK1x488Tk/DdE6Ue4rWZE6KqRA6DNRLNB1osQmDyWwKMnj4BxPnQ7EJwnAzmVCz5Yl7hz4VQbgJn2Vk05Nn/wTQoQiek8/sYDP4ha4HMmMe1YXB3egO/XVqN7NoHa9eIcw3h3Gp3aH5YFTo0OBedPcC8kRNyLrUZKh9QevbMDRDz/eHS7RZdwANNNBAAw000EADDTTQQAMNNNBAAw000EB7jt6/d4ADc/+qdzwqY2flqAyHL9XfOf3l9vwXh+OLd49/EQumiNYGRbo/2vUH7WyvDtpxOJL7U+psZaGvAe6Gn6O6L7Zr1Fl0uK2aszHzuUNkHi0t9j7TdS7V7XPA1UB/zPHYl4dtlC3JLopyemd2tjpx6Wta5NGSZLrM4vF562ZJ5aIWPS/LwjRlSZSaBDhZB/r7m2VCqt44StZP1opdLF5ddfaCcyvZq321z6+4eRmggQYaaKCBBhpooIEGGmiggQYaaKCBBhpooK/zC2NEu50qd8qgAAAAAElFTkSuQmCC">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 :root{--bg:#f5f6f2;--surface:#fff;--ink:#17201c;--mute:#66716b;--line:#e1e5de;--chip:#eceee8;
@@ -391,23 +393,49 @@ mark{background:rgba(255,224,60,var(--hla,.8));color:var(--hlc,#1a1a1a);border-r
 .hlrow .tgl,.hlrow .sld{margin:0}
 .hlrow .tgl{flex:none}
 .hlrow .sld{flex:1;min-width:0}
+.ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+b[data-e]{padding-left:26px;text-indent:-26px}
+b[data-e]::before{content:attr(data-e);display:inline-block;width:26px;text-indent:0}
+.nm b[data-e]+small,.card b[data-e]~.p{display:block;padding-left:26px}
+.card .t b[data-e]{display:inline-block}
+body.noemo b[data-e]{padding-left:0;text-indent:0}
+body.noemo b[data-e]::before{display:none}
+body.noemo .nm small,body.noemo .card .p{padding-left:0}
+.row2 .count{white-space:nowrap;min-width:0}
+.row2 .mini{flex:none;white-space:nowrap}
+@media(max-width:899px){.row2{gap:10px}.row2 .count{font-size:12px}.row2 .count b{font-size:14px!important}.row2 .mini{font-size:13px}}
+@media(max-width:439px){.row2{gap:8px}.row2 .count{font-size:11.5px}.row2 .count b{font-size:13px!important}.row2 .mini{font-size:12.5px}}
+@media(max-width:379px){.row2{gap:5px}.row2 .count{font-size:11px;letter-spacing:-.025em}.row2 .count b{font-size:12px!important}.row2 .mini{font-size:12px}.row2 .mini .ic{margin-right:1px}}
+@media(min-width:900px){.row2{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:18px;row-gap:4px}.row2 .count{flex:1 0 100%}h1{font-size:19px;white-space:nowrap}.thm{padding:5px 9px}.hlrow{flex-wrap:wrap}.hlrow .sld{order:3;flex-basis:100%}}
+.logo{width:.95em;height:.95em;margin-right:8px;vertical-align:-.1em}
+.thm .ic,.mini .ic,.back .ic{margin-right:5px}
+.search{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23838d87' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center;background-size:18px;padding-left:38px}
 </style></head><body>
 <header>
-<div class="top"><h1>Nifty Sector Map</h1><button class="thm" id="thm" aria-label="Toggle light/dark mode"></button></div>
+<div class="top"><h1><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="18" height="40" rx="4" fill="var(--c0)"/><rect x="22" width="18" height="18" rx="4" fill="var(--c1)"/><rect x="22" y="22" width="18" height="18" rx="4" fill="var(--c2)"/></svg>Nifty Sector Map</h1><button class="thm" id="thm" aria-label="Toggle light/dark mode"></button></div>
 <div class="chips" id="chips"></div>
 <input class="search" id="q" type="search" placeholder="Search stock or sector" autocomplete="off" aria-label="Search stocks">
 <div class="hlrow"><label class="tgl"><input type="checkbox" id="hlt" checked> Highlight</label><label class="sld" title="Highlight transparency"><input type="range" id="hlr" min="0" max="100" step="5" value="90" aria-label="Highlight transparency"><b id="hlv">90</b></label></div>
 <div class="chips" id="lvl" aria-label="Start from level"></div>
-<div class="row2"><div class="count" id="sub"></div><button class="mini" id="exp">Expand all</button><button class="mini" id="coll">Collapse all</button></div>
+<div class="row2"><div class="count" id="sub"></div><button class="mini" id="exp">Expand<span class="f"> all</span></button><button class="mini" id="coll">Collapse<span class="f"> all</span></button></div>
 </header>
 <main id="main"></main>
 <script>
 const DATASETS=/*DATA*/;
 const $=s=>document.querySelector(s);
+const ICONS={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>',
+ moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>',
+ expand:'<path d="M7 9l5-5 5 5M7 15l5 5 5-5"/>',collapse:'<path d="M7 4l5 5 5-5M7 20l5-5 5 5"/>',
+ back:'<path d="M15 5l-7 7 7 7"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',
+ up:'<path d="M12 19V5M6 11l6-6 6 6"/>',down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+ sort:'<path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/>'};
+const ico=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 const LV=['Macro sector','Sector','Industry','Basic industry'];
 let hlOn=true;try{hlOn=localStorage.getItem('hlOn')!=='0'}catch(e){}
 let hlT=20;try{const v=parseInt(localStorage.getItem('hlT'));if(v>=0&&v<=100)hlT=v}catch(e){}
 let lvl=0,cur=Object.keys(DATASETS)[0],DATA,flat,nodes,navTarget=null;
+const EMOJI=[["broadcast", "📺"], ["oil storage", "🛢"], ["industrial gas", "🧪"], ["transport (services|related|infra)", "🚚"], ["reit", "🏢"], ["fintech", "📲"], ["bank", "🏦"], ["insurance", "🛡"], ["housing finance", "🏠"], ["stockbroking|capital market|exchange and", "📈"], ["depositor", "🗄"], ["asset management|investment|holding", "💼"], ["financ", "💰"], ["biotech", "🧬"], ["pharmacy", "💊"], ["pharma", "💊"], ["hospital", "🏥"], ["equipment & supplies", "🩺"], ["health|wellness", "⚕"], ["tyre", "🛞"], ["2/3", "🏍"], ["passenger", "🚗"], ["tractor", "🚜"], ["commercial vehicle|construction vehicle", "🚚"], ["auto", "🚗"], ["aerospace", "✈"], ["airport|airline", "✈"], ["ship|\\bport\\b|port &", "🚢"], ["ship|\\bport\\b|port &", "🚢"], ["railway", "🚆"], ["logistics|transport", "🚚"], ["dredging", "⚓"], ["telecom", "📡"], ["software|computers|information tech|^it ", "💻"], ["it enabled|outsourcing", "🎧"], ["refiner|petroleum|lubricant", "⛽"], ["lpg|gas", "🔥"], ["^oil|oil,|oil &|oil exploration|oil storage", "🛢"], ["coal|consumable fuel", "🪨"], ["energy", "⚡"], ["power|electric", "⚡"], ["cable", "🔌"], ["water", "💧"], ["waste", "♻"], ["utilit", "💡"], ["iron|steel|ferr", "🔩"], ["gems", "💎"], ["mineral|mining|coal", "⛏"], ["metal|alumin|zinc|copper", "🪙"], ["cement|construction material", "🧱"], ["ceramic|sanitary", "🚽"], ["plywood|forest|paper", "🌲"], ["real|residential", "🏘"], ["construction", "🏗"], ["paint|dyes", "🎨"], ["fertili|pesticide|agrochem", "🌱"], ["explosive", "🧨"], ["chemical|industrial gas|carbon", "🧪"], ["textile|garment|apparel", "👕"], ["footwear", "👟"], ["furniture", "🛋"], ["glass", "🪟"], ["packaging", "📦"], ["appliance|houseware|household", "🧺"], ["consumer electronic|durable", "📺"], ["tea|coffee", "☕"], ["dairy", "🥛"], ["sugar", "🍬"], ["edible oil", "🫒"], ["animal feed", "🐄"], ["brewer", "🍺"], ["beverage", "🥤"], ["tobacco|cigarette", "🚬"], ["personal", "🧴"], ["stationa?ry", "✏"], ["agricultur", "🌾"], ["food", "🍲"], ["fast moving|fmcg", "🛒"], ["hotel", "🏨"], ["restaurant", "🍽"], ["tour|travel", "🧳"], ["leisure", "🎡"], ["learning", "🎓"], ["retail", "🛍"], ["film", "🎬"], ["media|entertainment", "🎭"], ["capital goods|industrial|compressor|casting|abrasive|electrode", "🏭"], ["engineering", "⚙"], ["consult|research", "📊"], ["trading|distributor", "🤝"], ["consumer", "🛍"], ["commodit", "📦"], ["diversified", "🧩"], ["services", "🛎"]].map(([p,e])=>[new RegExp(p,'i'),e]);
+const emo=n=>(EMOJI.find(r=>r[0].test(n))||[0,'📁'])[1];
 const fmt=x=>(+x).toFixed(2)+'%';
 function countStocks(n){return n.c?n.c.reduce((a,x)=>a+countStocks(x),0):1}
 function load(name){
@@ -423,7 +451,7 @@ function treeNode(n,depth,maxW,ctx){
   const leafParent=n.c.length&&!n.c[0].c;
   const btn=document.createElement('button');btn.className='row';
   btn.innerHTML=`<div class="head"><span class="chev"></span><span class="nm"><b></b><small></small></span><span class="w">${fmt(n.w)}</span><span class="bar"><i style="width:${Math.min(100,n.w/maxW*100)}%"></i></span></div>`;
-  btn.querySelector('b').textContent=n.n;btn.querySelector('small').textContent=(ctx?ctx+' · ':'')+countStocks(n)+' stocks';btn.setAttribute('aria-expanded','false');
+  btn.querySelector('b').textContent=n.n;btn.querySelector('b').dataset.e=emo(n.n);btn.querySelector('small').textContent=(ctx?ctx+' · ':'')+countStocks(n)+' stocks';btn.setAttribute('aria-expanded','false');
   const kids=document.createElement('div');kids.className='kids';el.append(btn,kids);
   let built=false;
   btn.onclick=()=>{
@@ -462,7 +490,7 @@ function applyNav(){
   else if(all)openAll(el);
   if(!target)return false;
   const q=$('#q').value.trim();
-  const b=document.createElement('button');b.className='back';b.textContent='‹ Back to results for "'+q+'"';
+  const b=document.createElement('button');b.className='back';b.innerHTML=ico('back');b.append('Back to results for "'+q+'"');
   b.onclick=()=>{navTarget=null;render();window.scrollTo(0,0)};m.prepend(b);
   target.classList.add('hit');setTimeout(()=>target.scrollIntoView({block:'center',behavior:'smooth'}),50);
   return true;
@@ -483,7 +511,7 @@ function stockCard(s,i,rank,q){
 function nodeCard(x,q){
   const d=document.createElement('div');d.className='card lv'+x.lvl;
   d.innerHTML='<span class="t"><b></b><span class="lvl"></span><div class="p"></div></span><span class="w"></span>';
-  hl(d.querySelector('b'),x.n,q);d.querySelector('.lvl').textContent=LV[x.lvl];
+  hl(d.querySelector('b'),x.n,q);d.querySelector('b').dataset.e=emo(x.n);d.querySelector('.lvl').textContent=LV[x.lvl];
   {const pe=d.querySelector('.p');hl(pe,x.p.length?x.p.join(' › ')+' · ':'',q);pe.append(x.cnt+' stocks')}
   d.querySelector('.w').textContent=fmt(x.w);
   d.onclick=()=>go(x.p.concat(x.n),null,x.cnt<=80);return d}
@@ -512,7 +540,7 @@ function updateSub(){
   document.querySelectorAll('.lvc').forEach(c=>{const k=+c.dataset.k;c.querySelector('.ct').textContent=k===4?flat.length:nodes.filter(x=>x.lvl===k).length});
   const s=$('#sub');s.textContent='';
   const b=document.createElement('b');b.textContent=n+' '+L[lvl];b.style.color='var(--c'+lvl+')';b.style.fontSize='14px';
-  s.append(b,lvl===4?'':' · '+flat.length+' stocks')}
+  const tot=document.createElement('span');tot.className='tot';tot.innerHTML=lvl===4?'':' · '+flat.length+' stocks';s.append(b,tot)}
 function render(){
   updateSub();
   const q=$('#q').value.trim().toLowerCase();
@@ -532,11 +560,18 @@ $('#hlt').checked=hlOn;$('#hlt').onchange=e=>{hlOn=e.target.checked;try{localSto
 $('#q').addEventListener('input',()=>{navTarget=null;render()});$('#coll').onclick=render;
 $('#exp').onclick=()=>{[...$('#main').children].filter(c=>/^n\d/.test(c.className)).forEach(openAll)};
 applyHl();
+/* emoji on/off (remembers choice) */
+let emoOn=true;try{emoOn=localStorage.getItem('emo')!=='0'}catch(e){}
+const emt=document.createElement('label');emt.className='tgl';emt.innerHTML='<input type="checkbox"> Emoji';
+emt.firstChild.checked=emoOn;document.body.classList.toggle('noemo',!emoOn);
+emt.firstChild.onchange=e=>{emoOn=e.target.checked;document.body.classList.toggle('noemo',!emoOn);try{localStorage.setItem('emo',emoOn?'1':'0')}catch(x){}};
+$('.hlrow').append(emt);
+$('#exp').insertAdjacentHTML('afterbegin',ico('expand'));$('#coll').insertAdjacentHTML('afterbegin',ico('collapse'));
 /* light / dark toggle (remembers choice; default = phone setting) */
 const mq=window.matchMedia('(prefers-color-scheme: dark)');
 let theme=null;try{theme=localStorage.getItem('theme')}catch(e){}
 const isDark=()=>theme?theme==='dark':mq.matches;
-function applyTheme(){const d=isDark();document.documentElement.setAttribute('data-theme',d?'dark':'light');$('#thm').textContent=d?'☀ Light':'🌙 Dark'}
+function applyTheme(){const d=isDark();document.documentElement.setAttribute('data-theme',d?'dark':'light');$('#thm').innerHTML=d?ico('sun')+'Light':ico('moon')+'Dark'}
 $('#thm').onclick=()=>{theme=isDark()?'light':'dark';try{localStorage.setItem('theme',theme)}catch(e){}applyTheme()};
 mq.addEventListener&&mq.addEventListener('change',()=>{if(!theme)applyTheme()});
 applyTheme();

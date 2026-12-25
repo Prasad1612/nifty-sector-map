@@ -216,7 +216,7 @@ renderTop=function(){
     const on=k===sortKey,b=document.createElement('button');
     b.setAttribute('aria-pressed',on);
     b.setAttribute('aria-label','Sort by '+label+(k==='w'?'':' return')+(on?(sortDown?', high to low':', low to high'):''));
-    b.innerHTML=`${label}<span>${on?(sortDown?'↓':'↑'):'↕'}</span>`;
+    b.innerHTML=`${label}<span>${ico(on?(sortDown?'down':'up'):'sort')}</span>`;
     b.onclick=()=>{
       sortDown=k===sortKey?!sortDown:true;sortKey=k;
       try{localStorage.setItem('sort',k+':'+(sortDown?'down':'up'))}catch(e){}
@@ -276,6 +276,7 @@ function draw1(box,rows,intraday){
   vol.setData(rows.map(r=>({time:r[0],value:r[5],color:r[4]>=r[1]?'rgba(22,163,74,.4)':'rgba(229,72,77,.4)'})));
   ch.timeScale().fitContent();charts.push(ch);
 }
+$('#dx').insertAdjacentHTML('afterbegin',ico('close'));
 $('#dx').onclick=()=>$('#dlg').close();
 $('#dlg').addEventListener('close',()=>{wanted=null;clearCharts()});
 $('#dlg').onclick=e=>{if(e.target===$('#dlg'))$('#dlg').close()};
