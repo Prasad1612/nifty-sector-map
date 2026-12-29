@@ -2,7 +2,7 @@ name: Daily sector map
 
 on:
   schedule:
-    - cron: "45 15 * * 1-5"      # Mon-Fri 3:45 PM
+    - cron: "15 10 * * 1-5"      # Mon-Fri 3:45 PM
       timezone: "Asia/Kolkata"
   workflow_dispatch:            # "Run workflow" button
   push:
